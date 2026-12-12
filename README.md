@@ -1,7 +1,16 @@
+<div align="center">
+
+<a href="https://github.com/sideroots"><img alt="sideroots" width="150"
+  src="https://raw.githubusercontent.com/sideroots/.github/main/profile/sideroots-mark.svg"></a>
+
 # core-java
+
+A JSON reader and tests written as plain programs, on nothing but the JDK.
 
 [![CI][ci-badge]][ci] [![Release][release-badge]](CHANGELOG.md)
 [![Java 25+][java-badge]](#requirements) [![License: MIT][license-badge]](LICENSE)
+
+</div>
 
 core-java is the small Java library shared by the [sideroots](https://github.com/sideroots)
 projects. It depends only on the JDK and has two public packages under `dev.sideroots.core`:
