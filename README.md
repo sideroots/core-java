@@ -1,5 +1,8 @@
 # core-java
 
+[![CI][ci-badge]][ci] [![Release][release-badge]](CHANGELOG.md)
+[![Java 25+][java-badge]](#requirements) [![License: MIT][license-badge]](LICENSE)
+
 core-java is the small Java library shared by the [sideroots](https://github.com/sideroots)
 projects. It depends only on the JDK and has two public packages under `dev.sideroots.core`:
 
@@ -126,3 +129,9 @@ Bug reports and fixes are welcome. See the organization's
 
 Java is a registered trademark of Oracle and/or its affiliates. This project is independent and is
 not affiliated with or endorsed by Oracle.
+
+[ci]: https://github.com/sideroots/core-java/actions/workflows/ci.yml
+[ci-badge]: https://github.com/sideroots/core-java/actions/workflows/ci.yml/badge.svg
+[release-badge]: https://img.shields.io/github/v/tag/sideroots/core-java?label=release&sort=semver
+[java-badge]: https://img.shields.io/badge/Java-25%2B-blue
+[license-badge]: https://img.shields.io/github/license/sideroots/core-java
