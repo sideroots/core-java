@@ -1,0 +1,8 @@
+# Build output (what build.sh and test.sh write in the repository)
+/out/
+
+# OS and editor files
+.DS_Store
+.idea/
+*.iml
+.vscode/

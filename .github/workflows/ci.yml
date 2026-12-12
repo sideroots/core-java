@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: JDK ${{ matrix.java }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        # the oldest JDK we support and the latest GA release
+        java: ["25", latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Check that the jar was built
+        run: test -s out/sideroots-core.jar
+
+      - name: Test
+        run: ./test.sh
+
+      - name: Check that tools/Requires.java compiles as Java 11
+        if: matrix.java == '25'
+        run: javac --release 11 -d "$RUNNER_TEMP/requires" tools/Requires.java
+
+  too-old:
+    name: JDK 11, which is too old
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Check that build.sh names the JDK it needs
+        run: |
+          status=0
+          ./build.sh 2> message.txt || status=$?
+          cat message.txt
+          test "$status" -eq 2
+          grep -q "This project requires JDK 25 or newer, but this is JDK 11" message.txt
